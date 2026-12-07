@@ -43,6 +43,8 @@ Right-click the CanvasWall icon near the Windows clock:
 3. Copy the value of `sp_dc` and paste it in CanvasWall's settings.
 
 Without it, you still get artwork and lyrics.
+<img width="800" height="450" alt="example" src="https://github.com/user-attachments/assets/dfce405f-e030-4b90-8b13-f4a135112751" />
+
 
 **Music videos.** In Settings, paste a free YouTube Data API key (instructions are in the settings window). CanvasWall only accepts videos uploaded by the artist's own channel. Lyric videos, live versions, fan uploads, and videos that can't be embedded are skipped. The free daily limit covers about 100 new songs a day. Videos play muted, and sync can drift by a second or two (adjustable in Settings).
 
