@@ -6,7 +6,6 @@ CanvasWall turns your desktop into a living music experience. It shows your albu
 ## ✨ Features
 - 🖼️ **Album artwork** with smooth crossfades between songs
 - 🎞️ **Spotify Canvas videos** (optional, needs your Spotify cookie)
-- 📺 **Official music videos** from the artist's own YouTube channel (optional, needs a free YouTube API key)
 - 🎤 **Synchronized lyrics** that slide in beside the artwork
 - 🧩 Runs quietly in the system tray, with no command window
 
