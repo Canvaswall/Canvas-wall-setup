@@ -1,126 +1,84 @@
 # 🎵 CanvasWall
-
 **Bring your music to life.**
 
-CanvasWall turns your desktop into a living music experience using animated Spotify Canvas videos, album artwork, and synchronized lyrics.
+CanvasWall turns your desktop into a living music experience. It shows your album artwork, animated Spotify Canvas videos, official music videos, and synchronized lyrics as a live wallpaper.
 
----
+## ✨ Features
+- 🖼️ **Album artwork** with smooth crossfades between songs
+- 🎞️ **Spotify Canvas videos** (optional, needs your Spotify cookie)
+- 📺 **Official music videos** from the artist's own YouTube channel (optional, needs a free YouTube API key)
+- 🎤 **Synchronized lyrics** that slide in beside the artwork
+- 🧩 Runs quietly in the system tray, with no command window
 
 ## 📋 Requirements
-
-Before installing CanvasWall, make sure you have all three of the following:
-
-### 1. Lively Wallpaper (GitHub Version)
-Download and install Lively Wallpaper from its official GitHub repository.
-
-https://github.com/rocksdanister/lively
-
-### 2. Python 3.11 or Later
-Python is required to run CanvasWall.
-
-Download Python here:
-
-https://www.python.org/downloads/
-
-Make sure Python is added to PATH during installation.
-
-### 3. Inno Setup
-Inno Setup is required for the build process.
-
-Download it here:
-
-https://jrsoftware.org/inno-setup/downloads
-
----
+- Windows 10 or 11
+- The **Spotify desktop app** for Windows
+- **Lively Wallpaper** (free): https://github.com/rocksdanister/lively (the GitHub or Microsoft Store version both work)
 
 ## 📦 Installation
+1. Download the CanvasWall installer and run it. It installs just for you and doesn't need administrator rights.
+2. Windows may warn about an unknown publisher, because the installer isn't code-signed. Choose **More info → Run anyway** if you trust the source.
+3. Launch CanvasWall from the Start menu. A settings window opens the first time.
 
-Once all three requirements are installed:
+## 🖥️ Setting Up Your Wallpaper
+1. In the CanvasWall settings window, click **Save Lively package…**
+2. Drag the saved file into the Lively Wallpaper window, or in Lively choose to add a web address and paste the address shown in CanvasWall.
+3. Click it in Lively to set it as your wallpaper.
+4. Keep CanvasWall running. It feeds the wallpaper with your current song.
 
-1. Download the CanvasWall project files.
-2. Extract the ZIP folder anywhere on your computer. The folder can be placed wherever you prefer.
-3. Open the extracted folder.
-4. Locate `build.bat`.
-5. Open PowerShell as Administrator in the extracted folder.
-6. Run the following command:
+Using several monitors? Set Lively's screen layout to **Duplicate**.
 
-```powershell
+## ⚙️ Tray Controls
+Right-click the CanvasWall icon near the Windows clock:
+- **Lyrics**: show synchronized lyrics. The artwork slides to the right.
+- **Canvas videos**: show Spotify's looping Canvas video when a song has one.
+- **Music videos**: play the song's official music video instead (hides artwork, Canvas, and lyrics while it plays; if none is found, nothing changes).
+- **Settings…**: cookie, YouTube key, Lively connection, timing offsets.
+- **Start with Windows**
+- **Quit**
+
+## 🔧 Optional Features
+**Canvas videos.** In Settings, paste your Spotify `sp_dc` cookie.
+1. Log in to open.spotify.com.
+2. Press F12 → Application tab (Storage in Firefox) → Cookies → open.spotify.com.
+3. Copy the value of `sp_dc` and paste it in CanvasWall's settings.
+
+Without it, you still get artwork and lyrics.
+
+**Music videos.** In Settings, paste a free YouTube Data API key (instructions are in the settings window). CanvasWall only accepts videos uploaded by the artist's own channel. Lyric videos, live versions, fan uploads, and videos that can't be embedded are skipped. The free daily limit covers about 100 new songs a day. Videos play muted, and sync can drift by a second or two (adjustable in Settings).
+
+## 🔒 Privacy & Security
+- Everything runs on your PC. CanvasWall has no servers and no analytics.
+- Your cookie and API key are stored encrypted for your Windows account only, and are sent only to Spotify and Google respectively.
+- Lyrics are looked up from LRCLIB using the song title and artist.
+- **Never share your `sp_dc` cookie with anyone**, including in screenshots or bug reports.
+- ⚠️ **Canvas videos use unofficial access to Spotify**, which Spotify's terms don't allow. It's optional, it may stop working at any time, and you use it at your own risk.
+
+## 🛠️ Troubleshooting
+- **Wallpaper is black or not updating:** make sure CanvasWall is running and the CanvasWall wallpaper is selected in Lively.
+- **Lyrics too early or late:** adjust the lyrics offset in Settings.
+- **Something broke:** check `%APPDATA%\SpotifyWallpaper\log.txt`.
+
+## 🧱 Building From Source (developers)
+Requires Python 3.11+ (added to PATH) and Inno Setup 6 (https://jrsoftware.org/inno-setup/downloads).
+1. Extract the project files.
+2. Open PowerShell in the extracted folder (administrator rights aren't needed).
+3. Run:
+
+```
 .\build.bat
 ```
 
-7. Wait for the build process to finish.
+The installer is created in `installer_output`. Only run build scripts from sources you trust.
 
-**Important:** Only run the build script if you trust the source and have reviewed what it does.
-
----
-
-## 🚀 Launching CanvasWall
-
-After the build process finishes:
-
-1. Return to the extracted CanvasWall folder.
-2. Locate the main Python application script.
-3. Open the script to launch CanvasWall.
-4. A setup window will appear.
-
-### Account Connection
-
-CanvasWall needs Spotify authorization to retrieve supported music information, artwork, Canvas videos, and lyrics.
-
-**Security note:** The public release should use Spotify's official OAuth authorization flow. Never share your private Spotify session cookies or `sp_dc` token with an application or website. (this is a private application that doesn't store data all of it stays with you only)
-
-Complete the secure authorization process when prompted, then save your settings and close the setup window.
-
----
-
-## 🖥️ Setting Up Your Wallpaper
-
-Once CanvasWall is running:
-
-1. Open CanvasWall. (main.py)
-2. The command prompt will provide a webpage URL.
-3. Copy the URL.
-4. Open Lively Wallpaper.
-5. Select the option to add a new wallpaper.
-6. Paste the URL into Lively Wallpaper.
-7. Apply the wallpaper.
-
-Your CanvasWall webpage should now appear as your live desktop wallpaper.
-
----
-
-## ⚙️ Application Controls
-
-CanvasWall runs in the Windows system tray.
-
-To access the settings:
-
-1. Find the CanvasWall icon in the system tray (near the Windows clock).
-2. Right-click the icon.
-3. Use the available settings.
-
-You can currently control:
-
-- **Canvas Videos:** Turn animated Canvas videos on or off.
-- **Lyrics:** Turn synchronized lyrics on or off.
-
-### Coming Soon
-- Hide/show command panel.
-- Additional customization settings.
-- More performance options.
-
----
+## 🚧 Coming Soon
+- Additional customization settings
+- More performance options
 
 ## 💚 Support Development
+CanvasWall is free to use. If you enjoy it, consider making an optional donation. It helps with bug fixes, improvements, and new features. Thank you!
 
-CanvasWall is free to use.
+## ℹ️ Disclaimer
+CanvasWall isn't affiliated with or endorsed by Spotify, Google/YouTube, or Lively Wallpaper. Credits: Lively Wallpaper, LRCLIB.
 
-If you enjoy CanvasWall and want to support its development, consider making an optional donation.
-
-Your support helps with bug fixes, improvements, and future features.
-
-Thank you for supporting CanvasWall!
-
----
-
-**Made with 💚 for music lovers.**
+*Made with 💚 for music lovers.*
