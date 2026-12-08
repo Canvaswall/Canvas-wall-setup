@@ -31,8 +31,7 @@ Using several monitors? Set Lively's screen layout to **Duplicate**.
 Right-click the CanvasWall icon near the Windows clock:
 - **Lyrics**: show synchronized lyrics. The artwork slides to the right.
 - **Canvas videos**: show Spotify's looping Canvas video when a song has one.
-- **Music videos**: play the song's official music video instead (hides artwork, Canvas, and lyrics while it plays; if none is found, nothing changes).
-- **Settings…**: cookie, YouTube key, Lively connection, timing offsets.
+- **Settings…**: cookie, Lively connection, timing offsets.
 - **Start with Windows**
 - **Quit**
 
