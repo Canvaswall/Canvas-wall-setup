@@ -31,6 +31,7 @@ Using several monitors? Set Lively's screen layout to **Duplicate**.
 Right-click the CanvasWall icon near the Windows clock:
 - **Lyrics**: show synchronized lyrics. The artwork slides to the right.
 - **Canvas videos**: show Spotify's looping Canvas video when a song has one.
+- **Edge glow**: shows a glow around the edge of your monitor that reacts to the color of the cover art of the song with different interactive settings
 - **Settings…**: cookie, Lively connection, timing offsets.
 - **Start with Windows**
 - **Quit**
@@ -44,8 +45,6 @@ Right-click the CanvasWall icon near the Windows clock:
 Without it, you still get artwork and lyrics.
 <img width="800" height="450" alt="example" src="https://github.com/user-attachments/assets/dfce405f-e030-4b90-8b13-f4a135112751" />
 
-
-**Music videos.** In Settings, paste a free YouTube Data API key (instructions are in the settings window). CanvasWall only accepts videos uploaded by the artist's own channel. Lyric videos, live versions, fan uploads, and videos that can't be embedded are skipped. The free daily limit covers about 100 new songs a day. Videos play muted, and sync can drift by a second or two (adjustable in Settings).
 
 ## 🔒 Privacy & Security
 - Everything runs on your PC. CanvasWall has no servers and no analytics.
